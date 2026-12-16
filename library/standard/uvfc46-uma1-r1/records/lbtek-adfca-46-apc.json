@@ -1,0 +1,18 @@
+{
+  "id": "lbtek-adfca-46-apc",
+  "model": "ADFCA-4.6-APC",
+  "name": "可调焦光纤准直器 · FC/APC",
+  "kind": "lubang",
+  "unit": "个",
+  "sourceUrl": "https://www.lbtek.com/product/986",
+  "notes": "350–700 nm，f = 4.6 mm，外径 12 mm。标称束腰 0.85 mm 采用 460HP 参考光纤。",
+  "manufacturer": "LBTEK",
+  "status": "工程评审，原厂图模单独取得，未实物试装",
+  "sourceEvidence": {
+    "sourceStepSha256": "ed98269de3b49f124c62f6792c50c7272cc4b4a3ae6505ea3d08d1e0ce081d98",
+    "drawingSha256": "49ffbcad7852292185cb877e03b4a0a6a79e70f03b101d24180c65209e009ae1",
+    "referenceOnly": true
+  },
+  "connector": "FC/APC",
+  "focalLengthMm": 4.6
+}

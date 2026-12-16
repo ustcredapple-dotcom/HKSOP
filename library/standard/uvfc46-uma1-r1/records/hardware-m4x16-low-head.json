@@ -1,0 +1,10 @@
+{
+  "id": "hardware-m4x16-low-head",
+  "name": "镜架M4×16薄头螺钉",
+  "kind": "standard",
+  "model": "M4×16 薄头",
+  "unit": "件",
+  "standardSpec": "dimension-specified",
+  "status": "头型和实物配合待确认",
+  "notes": "名义夹紧 9 mm，旋入板 7 mm，薄头螺钉。"
+}

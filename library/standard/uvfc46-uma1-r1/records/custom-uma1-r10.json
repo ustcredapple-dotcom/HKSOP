@@ -1,0 +1,10 @@
+{
+  "id": "custom-uma1-r10",
+  "name": "多功能转接板 UMA1-R10",
+  "kind": "custom",
+  "model": "UMA1-R10",
+  "revision": "UMA1-R10",
+  "unit": "件",
+  "sourceStepSha256": "56de6a760e2ee14b7910a979cdae52324f5f8952816b54845d26ecf893880923",
+  "status": "与现有 UMA1-R10 接口一致，公开包仅列 BOM 与装配基准"
+}

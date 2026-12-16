@@ -41,6 +41,17 @@ function matching(row,n,ctx){
     if(n[field]===undefined||['inDirDeg','outDirDeg','reflectDirDeg','worldDiagonalAngleDeg','wavelengthNm'].includes(field))continue;
     if(row.parameters[field]!==n[field])return false;
   }
+  const review=k.selectionReview;
+  if(review){
+    // Review-only interfaces need a known operating line or an explicit part request.
+    const source=n.optics?.source?.enabled?n.optics.source:null;
+    const lines=[n.wavelengthNm,source?.wavelengthNm].filter(x=>x!==undefined);
+    if(!lines.length&&!n.kitId&&!n.model)return false;
+    if(lines.some(x=>!review.nominalWavelengthsNm.includes(x))||new Set(lines).size>1)return false;
+    if(n.connector!==undefined&&n.connector!==review.connector)return false;
+    if(n.nominalAxisHeightMm!==undefined&&n.nominalAxisHeightMm!==row.opticalAxisHeightMm)return false;
+    if(source?.beamDiameterMm>=row.clearApertureMm||n.optics?.clearApertureMm>row.clearApertureMm)return false;
+  }
   if(n.model||n.vendor){
     const parts=k.components.map(r=>ctx.parts.get(r.componentId)).filter(Boolean);
     const descriptions=[k.id,k.name,...parts.flatMap(p=>[p.id,p.model,p.manufacturer,p.supplier,p.name])].filter(Boolean).map(clean);

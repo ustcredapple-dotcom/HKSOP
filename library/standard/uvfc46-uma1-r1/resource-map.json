@@ -1,0 +1,25 @@
+{
+  "format": "hksop-package-resources-v1",
+  "packageId": "uvfc46-uma1-r1",
+  "files": [
+    {
+      "path": "rendering/b6af10a407f616f40bdc79497408e03a65a86dc0b69259d8d657327834b5cdce.svg",
+      "stored": "library/assets/sha256/b6/b6af10a407f616f40bdc79497408e03a65a86dc0b69259d8d657327834b5cdce.svg",
+      "sha256": "b6af10a407f616f40bdc79497408e03a65a86dc0b69259d8d657327834b5cdce",
+      "originalReferences": [
+        "topviews/uvfc46-uma1-r1.svg"
+      ],
+      "sources": [
+        "library/assets/sha256/b6/b6af10a407f616f40bdc79497408e03a65a86dc0b69259d8d657327834b5cdce.svg"
+      ]
+    }
+  ],
+  "dependencies": [
+    "custom-post-metric-25mm-m1",
+    "mt-am1s5",
+    "hardware-dowel-d2x6",
+    "metric-m1-post-pin-d2x8",
+    "metric-m1-post-m4x14",
+    "hardware-iso4762-m6x12"
+  ]
+}

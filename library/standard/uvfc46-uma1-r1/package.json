@@ -1,0 +1,51 @@
+{
+  "format": "hksop-package-v1",
+  "packageId": "uvfc46-uma1-r1",
+  "revision": "R1",
+  "displayName": "近紫外光纤准直器 · 4.6 mm · UMA1-R10",
+  "records": [
+    {
+      "kind": "components",
+      "path": "records/lbtek-adfca-46-apc.json"
+    },
+    {
+      "kind": "components",
+      "path": "records/lbtek-utad-12.json"
+    },
+    {
+      "kind": "components",
+      "path": "records/custom-uma1-r10.json"
+    },
+    {
+      "kind": "components",
+      "path": "records/hardware-m4x16-low-head.json"
+    },
+    {
+      "kind": "kits",
+      "path": "records/uvfc46-uma1-r1.json"
+    }
+  ],
+  "componentDependencies": [
+    "custom-post-metric-25mm-m1",
+    "mt-am1s5",
+    "hardware-dowel-d2x6",
+    "metric-m1-post-pin-d2x8",
+    "metric-m1-post-m4x14",
+    "hardware-iso4762-m6x12"
+  ],
+  "assets": [
+    {
+      "path": "rendering/b6af10a407f616f40bdc79497408e03a65a86dc0b69259d8d657327834b5cdce.svg",
+      "target": "static/topviews/uvfc46-uma1-r1.svg",
+      "sha256": "b6af10a407f616f40bdc79497408e03a65a86dc0b69259d8d657327834b5cdce"
+    }
+  ],
+  "capabilities": {
+    "display": "available",
+    "placement": "declared",
+    "simulation": "nominal-single-wavelength",
+    "procurement": "review-bom",
+    "manufacturing": "not-released",
+    "cadIncluded": false
+  }
+}

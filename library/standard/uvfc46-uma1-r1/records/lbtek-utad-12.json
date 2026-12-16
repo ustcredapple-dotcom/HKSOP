@@ -1,0 +1,16 @@
+{
+  "id": "lbtek-utad-12",
+  "model": "UTAD-12",
+  "name": "光壁转接环 · Ø12 转 Ø25.4",
+  "kind": "lubang",
+  "unit": "个",
+  "sourceUrl": "https://www.lbtek.com/product/405",
+  "notes": "Ø25.4 mm，长 12.2 mm，夹持 Ø12 mm 圆柱件。含两颗 M4 胶头紧定螺钉。",
+  "manufacturer": "LBTEK",
+  "status": "工程评审，原厂图模单独取得，未实物试装",
+  "sourceEvidence": {
+    "sourceStepSha256": "53e7202ee029bedc12d86ea2fffe7830aa5b04e4c452b354e6829f2d4d884b1f",
+    "drawingSha256": "47fad805cbc03444d6c3c0be7ebb7119ed2472fd86b3d190d1a6552ec32bc4b1",
+    "referenceOnly": true
+  }
+}

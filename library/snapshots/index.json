@@ -4,14 +4,14 @@
     {
       "id": "web-current",
       "role": "current-standard",
-      "version": "2026-11-12.standard-restored-no-r8",
-      "sha256": "399af2810c1dab5a3c9d48c48275f54334c59363a2fda865a8db3dd6ebd13746",
+      "version": "hksop-20261216T070054Z-535ebaba",
+      "sha256": "a555203d8020652fa3370952c060bdde13e8832d4231b4c9ada46cddbb6e1a33",
       "counts": {
-        "components": 433,
-        "kits": 264,
+        "components": 437,
+        "kits": 265,
         "registeredBoards": 6
       },
-      "assetCount": 1872,
+      "assetCount": 1873,
       "missingCount": 0
     }
   ]

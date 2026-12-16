@@ -42,6 +42,54 @@ class DesignTest(unittest.TestCase):
         self.assertIn("periscope-straight-h100-to62p5-r3", rows)
         self.assertIn("fixed-1-45", rows)
 
+    def test_fiber_priority_and_uv_review(self):
+        for kind,x,y,direction,primary in [
+            ("manual",150,159.55,270,"fiber-coupling-mft-rear-r3"),
+            ("collimator",127.5,150,180,"pcf-fixed-base-h62p5-r1"),
+        ]:
+            request=dict(primitive="fiber_port",kind=kind,xMm=x,yMm=y,outDirDeg=direction,wavelengthNm=399)
+            chosen=json.loads(call("design","resolve","-",payload=request))
+            self.assertEqual((chosen["tier"],chosen["kitId"]),(1,primary))
+
+        kit="uvfc46-uma1-r1"
+        for wavelength in (369,399):
+            plan=dict(board=dict(widthMm=250,heightMm=300,pitchMm=25,edgeOffsetMm=12.5),
+                      nodes=[],connections=[{"from":"in","to":"out"}])
+            for source,x,y in [(True,100.056618,79.5),(False,99.943382,220.5)]:
+                beam=dict(enabled=source,directionAngleDeg=90,wavelengthNm=wavelength,
+                          powerMw=1,beamDiameterMm=1,beamQualityM2=1,polarizationType="linear",
+                          polarizationAngleDeg=0)
+                node=dict(id="in" if source else "out",primitive="fiber_port",kitId=kit,
+                          xMm=x,yMm=y,wavelengthNm=wavelength,nominalAxisHeightMm=62.5,
+                          optics=dict(elementType="coupler",inserted=True,configured=True,
+                                      clearApertureMm=4.8,source=beam))
+                node["outDirDeg" if source else "inDirDeg"]=90
+                plan["nodes"].append(node)
+            source=plan["nodes"][0]
+            resolved=json.loads(call("design","resolve","-",payload=source))
+            self.assertEqual((resolved["tier"],resolved["kitId"]),(2,kit))
+            project=json.loads(call("design","compose","-",payload=plan))
+            report=json.loads(call("design","verify","-",payload=project))
+            self.assertEqual(report["observedConnections"],[["in","out"]])
+            self.assertFalse(report["manufacturing_released"])
+            self.assertCountEqual(report["pendingCAD"],["in","out"])
+            with tempfile.TemporaryDirectory() as tmp:
+                folder=Path(tmp)/"export"
+                call("design","export","-","-o",folder,payload=project)
+                components=json.loads((folder/"bom.json").read_bytes())["components"]
+                quantities={c["componentId"]:c["quantity"] for c in components}
+                for part in ["lbtek-adfca-46-apc","lbtek-utad-12","mt-am1s5","custom-uma1-r10",
+                             "custom-post-metric-25mm-m1","hardware-m4x16-low-head"]:
+                    self.assertEqual(quantities[part],2)
+            # The receiver must also reject a different line arriving from a saved project.
+            project["layout"]["instances"][0]["optics"]["source"]["wavelengthNm"]=532
+            bad=json.loads(call("design","verify","-",payload=project,expected=1))
+            self.assertIn("unreviewed_fiber_wavelength",{i["code"] for i in bad["issues"]})
+        for patch in (dict(wavelengthNm=780),dict(connector="FC/PC"),dict(nominalAxisHeightMm=75),
+                      dict(clearApertureMm=6)):
+            bad=json.loads(call("design","resolve","-",payload=dict(source,**patch)))
+            self.assertNotEqual(bad.get("kitId"),kit)
+
     def test_geometry_and_export(self):
         report = json.loads(call("design", "verify", "-", payload=self.project))
         self.assertIs(report["valid"], True)

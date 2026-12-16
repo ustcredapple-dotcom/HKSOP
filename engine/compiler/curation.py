@@ -64,6 +64,8 @@ def make_index(catalog, curation):
             row["clearApertureMm"] = geometry.get("opticalClearApertureMm") or geometry.get("opticalDefaults", {}).get("clearApertureMm")
             row["planningApertureMm"] = geometry.get("planningApertureMm")
             row["placementAllowed"] = geometry.get("placementAllowed", True)
+            if "selectionReview" in kit:
+                row["selectionReview"] = kit["selectionReview"]
             rows.append(row)
     implicit = set(curation["implicitKitIds"])
     hidden = set(curation["tier3KitIds"])

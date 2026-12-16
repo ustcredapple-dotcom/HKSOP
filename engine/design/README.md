@@ -41,3 +41,9 @@ python3 -B engine/design/test_design.py -v
 - `nominal-ports.json` 记录公开装配的镜面法线和分光端口约定，按相同装配的 `sourceStepSha256` 绑定。换版后旧标定不会自动继承，查阅构建输出 `pendingPortReviews` 并重新核对。理想 PBS 只用于名义追迹，标称尺寸不提供实际通光口和镀膜证据。
 - 更新编辑器脚本时同步 `engine/runtime-map.json` 的 SHA-256，随后重建并执行测试。轻量构建会生成 `library/catalog.json`、`library/catalog-ai-slim.json`、`library/curation.json` 和 `library/_build/design/static/`，仅替换内容变化的文件。全量 `catalog build` 还会验证原有资产。
 - 测试覆盖实物套件的两段折转、重复节点、孔位错开、板边越界、重占孔、投影碰撞、背面入光、孔径截光、反向连接、缺件交接、无效导出拦截与有效 ZIP 回读。
+
+## 光纤次选 / Secondary fiber option
+
+[UVFC46-UMA1-R1](../../library/standard/uvfc46-uma1-r1/README.md) 已列为光纤准直 Tier 2。保留原来的手动耦合头和固定准直器首选。可指定套件 ID 做单波长工程评审，分别检查 369 nm 和 399 nm，未附原厂 CAD 的实例保留在 pendingCAD。
+
+Request the Tier 2 FC/APC assembly by ID for a single reviewed wavelength. The manual fiber head and fixed collimator retain their priority. The optical center is offset from the four-hole base center.

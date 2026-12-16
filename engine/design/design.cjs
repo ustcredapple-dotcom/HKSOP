@@ -111,9 +111,23 @@ function inspectProject(project,ctx){
   }
   for(const e of p.layout.planningConnections||[])if(!edges.has(JSON.stringify([e.from,e.to])))issues.push({code:'missing_optical_connection',instanceIds:[e.from,e.to]});
   const wishes=layout.instances.filter(i=>i.placeholder).map(i=>i.wishSpec);
+  // Recheck the actual light at a reviewed port, including projects loaded from disk.
+  const pendingCAD=wishes.map(w=>w.wishId);
+  for(const instance of layout.instances){
+    const kit=kits.get(instance.kitId),review=kit?.selectionReview;
+    if(!review)continue;
+    const lines=new Set(session.segments.filter(s=>s.hitInstanceId===instance.id||s.sourceId===instance.id&&!s.branchPath?.length)
+      .map(s=>s.beam.wavelengthNm));
+    if([...lines].some(w=>!review.nominalWavelengthsNm.includes(w))||(review.singleWavelengthOnly&&lines.size>1)){
+      issues.push({code:'unreviewed_fiber_wavelength',instanceId:instance.id,wavelengthsNm:[...lines]});
+    }
+    if(kit.capabilities?.vendorCADIncluded===false)pendingCAD.push(instance.id);
+    session.warnings.push({code:'fiber_port_engineering_review',instanceId:instance.id,
+      message:'单线分别调焦。须核实原厂几何、尾纤与调焦空间，反向耦合和保偏性能未实测。'});
+  }
   const report={format:'hksop-verification-v1',catalogVersion:ctx.catalog.version,catalogSha256:ctx.slim.catalogSha256,
     valid:issues.length===0,scope:'Nominal optical and planar mechanical planning',manufacturing_released:false,
-    pendingCAD:wishes.map(w=>w.wishId),issues,warnings:session.warnings,
+    pendingCAD,issues,warnings:session.warnings,
     requiredConnections:p.layout.planningConnections||[],observedConnections:[...edges].map(key=>JSON.parse(key)),
     trace:{sources:session.sourceIds,events,segments:session.segments.map(s=>({from:s.from,to:s.to,sourceId:s.sourceId,branchId:s.branchId,hitInstanceId:s.hitInstanceId,axisHeightMm:s.beam.axisHeightMm,...(s.from3D?{from3D:s.from3D,to3D:s.to3D}:{})})),
       endpoints:session.completed.map(e=>({branchId:e.branchId,reason:e.reason,powerMw:e.powerMw,direction:e.direction}))}};

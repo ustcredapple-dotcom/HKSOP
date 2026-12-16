@@ -1,6 +1,6 @@
 {
   "format": "hksop-library-registry-v1",
-  "catalogVersion": "2026-11-12.standard-restored-no-r8",
+  "catalogVersion": "hksop-20261216T070054Z-535ebaba",
   "packages": [
     "library/components/custom-04/package.json",
     "library/components/custom-05/package.json",
@@ -696,7 +696,8 @@
     "library/custom/project-kit-cage-f100-qwp780-r1/package.json",
     "library/custom/project-part-mop-50-dp-r1/package.json",
     "library/custom/project-board-dp-f100-board-r7/package.json",
-    "library/custom/periscope-fixed-25s4-h62p5-to312p5-r1/package.json"
+    "library/custom/periscope-fixed-25s4-h62p5-to312p5-r1/package.json",
+    "library/standard/uvfc46-uma1-r1/package.json"
   ],
   "order": {
     "components": [
@@ -1132,7 +1133,11 @@
       "custom-mt-am1-dual-m4-c4",
       "custom-mt-am1t-dual-m4-c4",
       "mop-50-dp-r1",
-      "custom-periscope-25s4-r1"
+      "custom-periscope-25s4-r1",
+      "lbtek-adfca-46-apc",
+      "lbtek-utad-12",
+      "custom-uma1-r10",
+      "hardware-m4x16-low-head"
     ],
     "kits": [
       "waveplate",
@@ -1398,7 +1403,8 @@
       "mt-am1-h25-dual-m4-45-r4",
       "mt-am1t-h25-dual-m4-45-r4",
       "cage-f100-qwp780-r1",
-      "periscope-fixed-25s4-h62p5-to312p5-r1"
+      "periscope-fixed-25s4-h62p5-to312p5-r1",
+      "uvfc46-uma1-r1"
     ],
     "registeredBoards": [
       "stage-top-ls30-t",

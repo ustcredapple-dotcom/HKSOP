@@ -1,0 +1,628 @@
+{
+  "category": "coupling",
+  "description": "麓邦 ADFCA-4.6-APC 经 UTAD-12 装入一英寸 MT-AM1S5 手调镜架，沿用 UMA1-R10 多功能板和 H25 公制柱。",
+  "components": [
+    {
+      "componentId": "lbtek-adfca-46-apc",
+      "quantity": 1
+    },
+    {
+      "componentId": "lbtek-utad-12",
+      "quantity": 1
+    },
+    {
+      "componentId": "custom-post-metric-25mm-m1",
+      "quantity": 1
+    },
+    {
+      "componentId": "custom-uma1-r10",
+      "quantity": 1
+    },
+    {
+      "componentId": "mt-am1s5",
+      "quantity": 1
+    },
+    {
+      "componentId": "hardware-dowel-d2x6",
+      "quantity": 2
+    },
+    {
+      "componentId": "metric-m1-post-pin-d2x8",
+      "quantity": 2
+    },
+    {
+      "componentId": "metric-m1-post-m4x14",
+      "quantity": 2
+    },
+    {
+      "componentId": "hardware-iso4762-m6x12",
+      "quantity": 4
+    },
+    {
+      "componentId": "hardware-m4x16-low-head",
+      "quantity": 1
+    }
+  ],
+  "opticalSlots": [],
+  "status": "Tier 2 · 工程评审，静态几何已核，未实物试装",
+  "notes": "先在镜架外装好准直器和转接环，偏心调焦孔朝上，出光端缩入转接环 1.9 mm。镜架及支柱外部标准五金列入 BOM，未另造模型。光纤跳线另配。波长切换时分别调焦。 仅提供公开布局与 BOM。调焦全行程、反向耦合效率、保偏性能和双色同焦均未验证。",
+  "revision": "R1",
+  "releaseStage": "engineering-review",
+  "productionReady": false,
+  "includedSupplierHardware": [],
+  "mechanical": {
+    "nominalAxisHeightMm": 62.5,
+    "heightChainMm": [
+      25,
+      12.1,
+      25.4
+    ],
+    "adapterRevision": "UMA1-R10",
+    "shim": null,
+    "postHeightMm": 25,
+    "axisDirection": [
+      0,
+      1,
+      0
+    ],
+    "sourcePose": "MT-AM1S5 H62.5 手动，无电机",
+    "mountReference": "原四孔，柱底中心为原点",
+    "frontRecessMm": 1.9,
+    "outputPointMm": [
+      0.05661784965043193,
+      4.5,
+      62.5
+    ],
+    "focusAccessPointMm": [
+      0.05661784965043193,
+      -11.95,
+      68.5
+    ],
+    "adapterRangeYmm": [
+      -5.8,
+      6.4
+    ],
+    "adapterSeatNote": "按前板局部最高接触面定位，其他台面保留 0.2 mm 名义间隙。弹片预紧量和实物坐实程度待检。"
+  },
+  "variant": "FC/APC · 369 / 399 nm · H62.5 · MT-AM1S5",
+  "id": "uvfc46-uma1-r1",
+  "name": "近紫外光纤准直器 · 4.6 mm · UMA1-R10",
+  "layout": {
+    "topViewPath": "topviews/uvfc46-uma1-r1.svg",
+    "topViewUrl": "./topviews/uvfc46-uma1-r1.svg",
+    "widthMm": 54,
+    "heightMm": 51,
+    "anchorXMm": 27,
+    "anchorYMm": 19,
+    "baseBoundsMm": {
+      "xMin": -17.5,
+      "yMin": -17.5,
+      "xMax": 17.5,
+      "yMax": 17.5
+    },
+    "mountingHoleOffsetsMm": [
+      {
+        "xMm": -12.5,
+        "yMm": -12.5
+      },
+      {
+        "xMm": -12.5,
+        "yMm": 12.5
+      },
+      {
+        "xMm": 12.5,
+        "yMm": -12.5
+      },
+      {
+        "xMm": 12.5,
+        "yMm": 12.5
+      }
+    ],
+    "collisionBoundsMm": {
+      "xMin": -25.4748,
+      "xMax": 25.475,
+      "yMin": -30.412362,
+      "yMax": 17.569291
+    },
+    "collisionPolygonsMm": [
+      [
+        {
+          "xMm": -24.646521,
+          "yMm": -10.041219
+        },
+        {
+          "xMm": -24.3999,
+          "yMm": -10.0124
+        },
+        {
+          "xMm": -22.736779,
+          "yMm": -10.0124
+        },
+        {
+          "xMm": -22.724069,
+          "yMm": -9.826221
+        },
+        {
+          "xMm": -22.428447,
+          "yMm": -9.542198
+        },
+        {
+          "xMm": -21.090625,
+          "yMm": -9.538985
+        },
+        {
+          "xMm": -21.141362,
+          "yMm": -9.154357
+        },
+        {
+          "xMm": -21.14541,
+          "yMm": -8.777903
+        },
+        {
+          "xMm": -21.101163,
+          "yMm": -8.394771
+        },
+        {
+          "xMm": -21.031067,
+          "yMm": -8.087429
+        },
+        {
+          "xMm": -20.912464,
+          "yMm": -7.728181
+        },
+        {
+          "xMm": -20.749984,
+          "yMm": -7.387871
+        },
+        {
+          "xMm": -20.549837,
+          "yMm": -7.075
+        },
+        {
+          "xMm": -22.428904,
+          "yMm": -7.072081
+        },
+        {
+          "xMm": -23.32323,
+          "yMm": -6.98548
+        },
+        {
+          "xMm": -23.528314,
+          "yMm": -6.871829
+        },
+        {
+          "xMm": -23.66194,
+          "yMm": -6.757939
+        },
+        {
+          "xMm": -23.771074,
+          "yMm": -6.629447
+        },
+        {
+          "xMm": -23.8916,
+          "yMm": -6.414123
+        },
+        {
+          "xMm": -23.960498,
+          "yMm": -6.172742
+        },
+        {
+          "xMm": -23.972888,
+          "yMm": -6.001337
+        },
+        {
+          "xMm": -23.9729,
+          "yMm": -0.4
+        },
+        {
+          "xMm": -23.921189,
+          "yMm": -0.070661
+        },
+        {
+          "xMm": -23.812974,
+          "yMm": 0.164147
+        },
+        {
+          "xMm": -23.656091,
+          "yMm": 0.362192
+        },
+        {
+          "xMm": -23.462247,
+          "yMm": 0.514974
+        },
+        {
+          "xMm": -23.233199,
+          "yMm": 0.62145
+        },
+        {
+          "xMm": -22.985485,
+          "yMm": 0.671384
+        },
+        {
+          "xMm": -17.575,
+          "yMm": 0.675
+        },
+        {
+          "xMm": -17.575,
+          "yMm": 17.2
+        },
+        {
+          "xMm": -17.553033,
+          "yMm": 17.253033
+        },
+        {
+          "xMm": -17.241668,
+          "yMm": 17.56236
+        },
+        {
+          "xMm": 17.228701,
+          "yMm": 17.569291
+        },
+        {
+          "xMm": 17.553033,
+          "yMm": 17.253033
+        },
+        {
+          "xMm": 17.575,
+          "yMm": 17.2
+        },
+        {
+          "xMm": 17.575,
+          "yMm": 0.675
+        },
+        {
+          "xMm": 23.650096,
+          "yMm": 0.662182
+        },
+        {
+          "xMm": 23.97006,
+          "yMm": 0.559083
+        },
+        {
+          "xMm": 24.242538,
+          "yMm": 0.362148
+        },
+        {
+          "xMm": 24.440822,
+          "yMm": 0.090674
+        },
+        {
+          "xMm": 24.545562,
+          "yMm": -0.228983
+        },
+        {
+          "xMm": 24.5593,
+          "yMm": -6.0
+        },
+        {
+          "xMm": 24.528889,
+          "yMm": -6.253739
+        },
+        {
+          "xMm": 24.440822,
+          "yMm": -6.490674
+        },
+        {
+          "xMm": 24.299948,
+          "yMm": -6.700438
+        },
+        {
+          "xMm": 24.118855,
+          "yMm": -6.867881
+        },
+        {
+          "xMm": 23.89886,
+          "yMm": -6.991983
+        },
+        {
+          "xMm": 23.732835,
+          "yMm": -7.045958
+        },
+        {
+          "xMm": 23.4849,
+          "yMm": -7.075
+        },
+        {
+          "xMm": 21.007258,
+          "yMm": -7.075
+        },
+        {
+          "xMm": 20.724225,
+          "yMm": -7.340135
+        },
+        {
+          "xMm": 20.964687,
+          "yMm": -7.866052
+        },
+        {
+          "xMm": 21.093034,
+          "yMm": -8.342056
+        },
+        {
+          "xMm": 21.137693,
+          "yMm": -8.688973
+        },
+        {
+          "xMm": 21.148723,
+          "yMm": -9.036236
+        },
+        {
+          "xMm": 21.092246,
+          "yMm": -9.538985
+        },
+        {
+          "xMm": 22.430272,
+          "yMm": -9.542215
+        },
+        {
+          "xMm": 22.724861,
+          "yMm": -9.826317
+        },
+        {
+          "xMm": 22.737499,
+          "yMm": -10.0124
+        },
+        {
+          "xMm": 24.403122,
+          "yMm": -10.012465
+        },
+        {
+          "xMm": 24.728676,
+          "yMm": -10.063927
+        },
+        {
+          "xMm": 24.964147,
+          "yMm": -10.172326
+        },
+        {
+          "xMm": 25.200075,
+          "yMm": -10.369248
+        },
+        {
+          "xMm": 25.357837,
+          "yMm": -10.599271
+        },
+        {
+          "xMm": 25.452861,
+          "yMm": -10.86921
+        },
+        {
+          "xMm": 25.475,
+          "yMm": -11.087
+        },
+        {
+          "xMm": 25.475,
+          "yMm": -29.0891
+        },
+        {
+          "xMm": 25.458202,
+          "yMm": -29.278512
+        },
+        {
+          "xMm": 25.39947,
+          "yMm": -29.484212
+        },
+        {
+          "xMm": 25.3162,
+          "yMm": -29.64965
+        },
+        {
+          "xMm": 25.199923,
+          "yMm": -29.805625
+        },
+        {
+          "xMm": 25.034255,
+          "yMm": -29.955281
+        },
+        {
+          "xMm": 24.890674,
+          "yMm": -30.043822
+        },
+        {
+          "xMm": 24.728307,
+          "yMm": -30.11087
+        },
+        {
+          "xMm": 24.487296,
+          "yMm": -30.158782
+        },
+        {
+          "xMm": 23.869085,
+          "yMm": -30.1624
+        },
+        {
+          "xMm": 23.651573,
+          "yMm": -30.390389
+        },
+        {
+          "xMm": 23.598534,
+          "yMm": -30.412362
+        },
+        {
+          "xMm": 12.200831,
+          "yMm": -30.412362
+        },
+        {
+          "xMm": 12.147795,
+          "yMm": -30.390392
+        },
+        {
+          "xMm": 11.930259,
+          "yMm": -30.1624
+        },
+        {
+          "xMm": -11.930915,
+          "yMm": -30.1624
+        },
+        {
+          "xMm": -12.148427,
+          "yMm": -30.390389
+        },
+        {
+          "xMm": -12.201467,
+          "yMm": -30.412362
+        },
+        {
+          "xMm": -23.599169,
+          "yMm": -30.412362
+        },
+        {
+          "xMm": -23.652206,
+          "yMm": -30.390392
+        },
+        {
+          "xMm": -23.869741,
+          "yMm": -30.1624
+        },
+        {
+          "xMm": -24.487085,
+          "yMm": -30.158784
+        },
+        {
+          "xMm": -24.808499,
+          "yMm": -30.08155
+        },
+        {
+          "xMm": -25.095708,
+          "yMm": -29.906718
+        },
+        {
+          "xMm": -25.271245,
+          "yMm": -29.716791
+        },
+        {
+          "xMm": -25.423089,
+          "yMm": -29.416739
+        },
+        {
+          "xMm": -25.474745,
+          "yMm": -29.090268
+        },
+        {
+          "xMm": -25.4748,
+          "yMm": -11.0874
+        },
+        {
+          "xMm": -25.42125,
+          "yMm": -10.752301
+        },
+        {
+          "xMm": -25.356322,
+          "yMm": -10.596726
+        },
+        {
+          "xMm": -25.219218,
+          "yMm": -10.391492
+        },
+        {
+          "xMm": -24.958961,
+          "yMm": -10.169215
+        }
+      ]
+    ],
+    "collisionGeometryVersion": "uvfc46-uma1-r1",
+    "placementAllowed": true,
+    "status": "装配坐标与俯视图已核",
+    "note": "静态投影留 0.075 mm 余量，未含光纤、工具和全调节行程。",
+    "opticalAxisHeightMm": 62.5,
+    "nominalOpticalHeightMm": 62.5,
+    "opticalAxisHeightSource": "25 + 12.1 + 25.4 mm。转接环紧定螺丝沿水平方向压紧。",
+    "opticalType": "coupler",
+    "opticalCenterMm": {
+      "xMm": 0.05661784965043193,
+      "yMm": 4.5
+    },
+    "opticalDirectionDeg": 90,
+    "opticalDatumVerified": true,
+    "opticalClearApertureMm": 4.8,
+    "opticalClearApertureVerified": true,
+    "opticalSimulationNote": "按单波长分别调焦，369 或 399 nm。1 mm 为设计 1/e² 直径，功率、偏振和 M² 为示例参数。未标定光纤模场、效率、双色同焦与实际主平面。",
+    "opticalCenterReference": "出光筒口机械中心，按转接环双线接触推算横向偏置。名义 +Y。",
+    "opticalDatumEvidence": {
+      "sourceStepSha256": "505b1269f99e894e2d7ab1cd4f1e1e6cd237d9bbfaacb7a97022dea1dde9fc8f",
+      "basis": "nominal-mechanical-reference",
+      "actualPrincipalPlaneMeasured": false,
+      "clearDiameterSource": "https://lbtek.kr/product/adfca-46-apc/2288/"
+    },
+    "opticalDefaults": {
+      "elementType": "coupler",
+      "inserted": true,
+      "source": {
+        "enabled": false,
+        "wavelengthNm": 369,
+        "beamDiameterMm": 1,
+        "beamQualityM2": 1,
+        "powerMw": 1,
+        "polarizationType": "linear",
+        "polarizationAngleDeg": 0,
+        "ellipticityDeg": 0,
+        "wavefrontRadiusMm": null,
+        "directionAngleDeg": 90
+      },
+      "clearApertureMm": 4.8
+    },
+    "geometryEvidence": {
+      "sourceStepSha256": "505b1269f99e894e2d7ab1cd4f1e1e6cd237d9bbfaacb7a97022dea1dde9fc8f",
+      "leafCount": 38,
+      "solidCount": 38,
+      "physicalTrial": false,
+      "projectionMethod": "XY union of frame/post triangles and per-leaf convex hulls, buffer 0.075 mm"
+    },
+    "topViewRenderEvidence": {
+      "sourceStepSha256": "505b1269f99e894e2d7ab1cd4f1e1e6cd237d9bbfaacb7a97022dea1dde9fc8f",
+      "style": "zzlab-shaded-metal-v1",
+      "imageSha256": "b6af10a407f616f40bdc79497408e03a65a86dc0b69259d8d657327834b5cdce",
+      "anchorWorldPositionPreserved": true,
+      "topViewPath": "topviews/uvfc46-uma1-r1.svg"
+    }
+  },
+  "dualPostFixation": {
+    "quantity": 2,
+    "screw": "M4x14",
+    "nominalEngagementMm": 5.9,
+    "postClockDeg": 180,
+    "upperRotationDeg": 0,
+    "screwCentersKitMm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -8.5
+      ]
+    ],
+    "pinCentersKitMm": [
+      [
+        -5.0,
+        0.0
+      ],
+      [
+        5.0,
+        0.0
+      ]
+    ],
+    "postHoleAxisErrorMm": 2.943791751287e-15,
+    "physicalTest": false
+  },
+  "capabilities": {
+    "layout": true,
+    "mounting": "nominal CAD only",
+    "opticalSimulation": true,
+    "productionApproval": false,
+    "vendorCADIncluded": false,
+    "physicalTrial": false
+  },
+  "selectionReview": {
+    "nominalWavelengthsNm": [
+      369,
+      399
+    ],
+    "connector": "FC/APC",
+    "singleWavelengthOnly": true,
+    "separateFocusRequired": true,
+    "reverseCouplingMeasured": false,
+    "pmPerformanceVerified": false,
+    "adjustmentTravelVerified": false
+  }
+}

@@ -483,6 +483,16 @@
       "primitive": "fiber_port",
       "tier": 2,
       "parameters": {
+        "kind": "collimator"
+      },
+      "kitIds": [
+        "uvfc46-uma1-r1"
+      ]
+    },
+    {
+      "primitive": "fiber_port",
+      "tier": 2,
+      "parameters": {
         "kind": "manual"
       },
       "kitIds": [

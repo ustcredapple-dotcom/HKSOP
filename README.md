@@ -153,6 +153,10 @@ Display assets, optical rules and CAD serve distinct roles and are connected thr
 <a id="quick-start"></a>
 ## 快速上手 / Quick Start
 
+**只需要命令行排板和名义光路复验？** 可以按[轻量设计指南](engine/design/README.md)仅下载计算代码与公开目录记录，运行 `python3 hksop.py catalog build --design-only`。示例使用两套光纤头与一面固定折镜，支持孔位、碰撞、定向光线检查和工程导出。三维与加工仍需真实资产和独立验收。
+
+For command-line design and verification, the [lightweight guide](engine/design/README.md) uses public component records and the native optical engine. No CAD payload or web service is needed for the planning checks.
+
 仓库使用相对符号链接共享资源，以下步骤适用于 macOS 或 Linux，克隆时需要保留这些链接。准备好 Git 和 Python 3；公开仓库可通过 HTTPS 克隆，无需 GitHub 登录。命令行光学追迹另外需要 Node.js。
 
 The repository uses relative symlinks for shared assets. The commands below target macOS or Linux with symlink support, Git, and Python 3. You can clone the public repository over HTTPS without a GitHub account. Node.js is also needed for CLI optical tracing.

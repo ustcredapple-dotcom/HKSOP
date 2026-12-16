@@ -346,7 +346,8 @@
     const path = 'layout.board';
     keys(source, ['registeredBoardId','registeredBoardRevision','widthMm','heightMm','thicknessMm','pitchMm','edgeOffsetMm','holeType','holeDiameterMm','thread','mountingHoles','fixedOptics'], path, ['registeredBoardId','registeredBoardRevision']);
     const boardId=id(source.registeredBoardId,path+'.registeredBoardId'),revision=text(source.registeredBoardRevision,path+'.registeredBoardRevision',160,true);
-    const record=(catalog?.registeredBoards||[]).find(row=>row.id===boardId);
+    const current=(catalog?.registeredBoards||[]).find(row=>row.id===boardId);
+    const record=current?.revision===revision?current:(current?.projectRevisions||[]).find(row=>row.revision===revision)||current;
     if(!record)fail('unknown_registered_board','工程引用的面包板未登记，请更新元件库。',path);
     if(record.revision!==revision)fail('registered_board_changed','面包板来源版本已更新；请从当前元件库重新加入，不能沿用旧孔位。',path);
     const b={registeredBoardId:boardId,registeredBoardRevision:revision,holeType:'M6_through',thread:'M6x1.0',holeDiameterMm:5};
@@ -413,15 +414,17 @@
   }
   function stamp(value, path) {
     text(value, path, 40, true);
-    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(value) || !Number.isFinite(Date.parse(value))) fail('invalid_metadata', '工程时间格式无效。', path);
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?(?:Z|[+-]\d\d:\d\d)$/.test(value) || !Number.isFinite(Date.parse(value))) fail('invalid_metadata', '工程时间格式无效。', path);
     return value;
   }
   function metadata(source, mode, options) {
     const now = options.now === undefined ? new Date().toISOString() : stamp(options.now, 'options.now');
     const m = source === undefined ? {} : source;
-    keys(m, ['name', 'notes', 'createdAt', 'updatedAt', 'moduleElevation', 'opticalAxisTargetMm'], 'metadata', mode === 'project' ? ['name', 'notes', 'createdAt', 'updatedAt'] : []);
+    keys(m, ['name', 'notes', 'createdAt', 'updatedAt', 'moduleElevation', 'opticalAxisTargetMm','operatingWavelengthNm','mechanicalAttachmentManifest'], 'metadata', mode === 'project' ? ['name', 'notes', 'createdAt', 'updatedAt'] : []);
     const result = { name: text(supplied(m, 'name', '未命名光路工程'), 'metadata.name', 160, true), notes: text(supplied(m, 'notes', ''), 'metadata.notes', 20000),
       createdAt: stamp(supplied(m, 'createdAt', now), 'metadata.createdAt'), updatedAt: stamp(mode === 'create' ? now : supplied(m, 'updatedAt', now), 'metadata.updatedAt') };
+    if (own(m,'operatingWavelengthNm')) result.operatingWavelengthNm=number(m.operatingWavelengthNm,'metadata.operatingWavelengthNm',1,1000000);
+    if (own(m,'mechanicalAttachmentManifest')) {const file=text(m.mechanicalAttachmentManifest,'metadata.mechanicalAttachmentManifest',160,true); if(!/^[A-Za-z0-9_-]+[.]json$/.test(file))fail('invalid_metadata','装配清单文件名无效。');result.mechanicalAttachmentManifest=file;}
     if (own(m, 'opticalAxisTargetMm')) { const h=m.opticalAxisTargetMm; if(typeof h!=='number'||!Number.isFinite(h)||h<12.5||h>1000||Math.abs(h*1000-Math.round(h*1000))>1e-8)fail('invalid_project','整体光高需为12.5–1000 mm，精确到0.001 mm。'); result.opticalAxisTargetMm=h; }
     if (own(m, 'moduleElevation')) { keys(m.moduleElevation, ['elevationMm', 'elevationSupportCount'], 'metadata.moduleElevation'); result.moduleElevation = elevationFields(m.moduleElevation, 'metadata.moduleElevation'); }
     return result;
@@ -463,7 +466,7 @@
     if (wrapped && (own(source, 'board') || own(source, 'instances'))) fail('conflicting_layout', '文件重复提供了两份布局，不能确定应打开哪一份。');
     if (mode === 'project') for (const field of ['metadata', 'catalogVersion', 'layout', 'optical', 'extras', 'moduleQuantities', 'ui']) if (!own(source, field)) fail('missing_field', `工程缺少 ${field}。`, field);
     const rawLayout = wrapped ? source.layout : { board: source.board, instances: source.instances };
-    keys(rawLayout, ['board', 'instances', 'subBoards', 'baseMode', 'collisionOverrides', 'glassChamber'], 'layout', ['board', 'instances']);
+    keys(rawLayout, ['board', 'instances', 'subBoards', 'baseMode', 'collisionOverrides', 'glassChamber', 'planningConnections'], 'layout', ['board', 'instances']);
     const layout = { board: board(rawLayout.board, options.validateBoard, options.catalog), instances: [] }, instances = new Map(), referenced = new Set();
 
     if(own(rawLayout,'glassChamber')){
@@ -495,15 +498,35 @@
     }
     for (const [index, item] of list(rawLayout.instances, 'layout.instances', MAX_INSTANCES).entries()) {
       const path = `layout.instances.${index}`;
-      keys(item, ['id', 'kitId', 'xMm', 'yMm', 'rotationDeg', 'boardId', 'elevationMm', 'elevationSupportCount', 'laserAdapter', 'optics', 'internalOptics', 'sourcePorts', 'manualMount', 'universalPostSelection'], path, mode === 'legacy' ? ['id', 'kitId', 'xMm', 'yMm'] : ['id', 'kitId', 'xMm', 'yMm', 'rotationDeg']);
+      if (item.placeholder === true) {
+        const planning = typeof module==='object' && module.exports ? require('./planning-placeholder.js') : globalThis.HKSOPPlanning;
+        if(!planning) fail('planning_required', 'Open pending CAD projects with the design CLI.', path);
+        const node=planning.validate(item);
+        Object.assign(node,opticsFields(node,path));
+        if (instances.has(node.id) || layout.instances.some(i=>i.wishId===node.wishId)) fail('duplicate_id','占位件实例或许愿编号重复。',path);
+        if (node.boardId && !boardIds.has(node.boardId)) fail('unknown_board','占位件引用的小板不存在。',path);
+        layout.instances.push(node); instances.set(node.id,node); continue;
+      }
+      keys(item, ['id', 'kitId', 'worldDiagonalAngleDeg', 'xMm', 'yMm', 'rotationDeg', 'boardId', 'elevationMm', 'elevationSupportCount', 'laserAdapter', 'optics', 'internalOptics', 'sourcePorts', 'manualMount', 'universalPostSelection'], path, mode === 'legacy' ? ['id', 'kitId', 'xMm', 'yMm'] : ['id', 'kitId', 'xMm', 'yMm', 'rotationDeg']);
       const iid = id(item.id, path + '.id');
       if (iid.includes('::') || iid.startsWith('module:')) fail('invalid_id', '实例编号不能与光学选配编号冲突。', path + '.id');
       if (instances.has(iid)) fail('duplicate_id', '画布实例编号不能重复。', path + '.id');
       const itemKit=getKit(item.kitId, path + '.kitId'); referenced.add(item.kitId);
       const normalized = { id: iid, kitId: item.kitId, xMm: number(item.xMm, path + '.xMm'), yMm: number(item.yMm, path + '.yMm'), rotationDeg: choice(supplied(item, 'rotationDeg', mode === 'legacy' ? 0 : undefined), [0, 90, 180, 270], path + '.rotationDeg') };
+      if(own(item,'worldDiagonalAngleDeg')) {
+        if(!Array.isArray(itemKit.layout?.openPortsLocalDeg)) fail('invalid_diagonal','此套件没有可用的分束面标定。',path);
+        normalized.worldDiagonalAngleDeg=number(item.worldDiagonalAngleDeg,path+'.worldDiagonalAngleDeg',-360,360);
+      }
       if(own(item,'boardId')){if(!boardIds.has(item.boardId))fail('unknown_board','器件引用的小板不存在。');normalized.boardId=item.boardId}
       Object.assign(normalized, elevationFields(item, path), laserAdapterFields(item, path), opticsFields(item, path), internalOpticsFields(item,path,itemKit), sourcePortFields(item,path,itemKit), (typeof module==='object'&&module.exports?require('./manual-source-mount.js'):globalThis.ZZLabManualSourceMount).normalize(item,itemKit), postSelectionFields(item,path,itemKit,options.catalog));
       layout.instances.push(normalized); instances.set(iid, normalized);
+    }
+    if (own(rawLayout,'planningConnections')) {
+      layout.planningConnections=list(rawLayout.planningConnections,'layout.planningConnections',2000).map(edge=>{
+        keys(edge,['from','to'],'layout.planningConnections',['from','to']);
+        if (!instances.has(edge.from)||!instances.has(edge.to)||edge.from===edge.to) fail('invalid_connection','光路连接端点无效。','layout.planningConnections');
+        return {from:edge.from,to:edge.to};
+      });
     }
     if (own(rawLayout, 'collisionOverrides')) layout.collisionOverrides = collisionOverrides(rawLayout.collisionOverrides, instances);
     function slotFor(kid, sid, path) {
@@ -528,10 +551,15 @@
       referenced.add(kid); return slotFor(kid, sid, key);
     }
     function selection(value, slot, path) {
-      keys(value, ['model', 'wavelength', 'opticalType', 'kind', 'name', 'notes', 'unit', 'quantity', 'inserted', 'supplier'], path);
+      keys(value, ['model', 'wavelength', 'opticalType', 'kind', 'name', 'notes', 'unit', 'quantity', 'inserted', 'supplier', 'diameterMm'], path);
       const result = {};
       for (const [key, val] of Object.entries(value)) {
         if (key === 'inserted') { if (typeof val !== 'boolean') fail('invalid_optics', '光学片安装状态必须为布尔值。', path); result[key] = val; }
+        else if (key === 'diameterMm') {
+          const diameter=number(val,path+'.diameterMm',0.001,1000);
+          if (!Number.isFinite(slot.diameterMm) || Math.abs(diameter-slot.diameterMm)>1e-6) fail('invalid_optical_diameter','旧工程镜片直径与槽位尺寸不一致。',path);
+          result[key]=diameter;
+        }
         else if (key === 'quantity') { result[key] = integer(val, path + '.' + key); if (val !== (slot.quantity || 1)) fail('invalid_optical_quantity', '光学选配数量与目录不一致。', path); }
         else if (key === 'kind') result[key] = choice(val, ['', 'lubang', 'standard'], path + '.' + key);
         else if (key === 'opticalType') { result[key] = choice(val, ['', 'half-wave', 'quarter-wave'], path + '.' + key); if (val && slot.type !== 'waveplate') fail('invalid_optical_type', '只有波片可指定半波片或四分之一波片。', path); }

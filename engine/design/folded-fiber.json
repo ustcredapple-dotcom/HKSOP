@@ -1,0 +1,25 @@
+{
+  "name": "532 nm folded fiber link",
+  "notes": "Nominal centerline and planar mount check. Assumes an ideal mirror. Fiber mode matching and coating performance require separate review.",
+  "board": {"widthMm": 350, "heightMm": 300, "pitchMm": 25, "edgeOffsetMm": 12.5},
+  "nodes": [
+    {
+      "id": "in", "primitive": "fiber_port", "kitId": "fiber-coupling-mft-rear-r3",
+      "xMm": 90.45, "yMm": 100, "outDirDeg": 0, "nominalAxisHeightMm": 62.5,
+      "optics": {"elementType": "coupler", "inserted": true, "configured": true, "clearApertureMm": 23,
+        "source": {"enabled": true, "directionAngleDeg": -90, "wavelengthNm": 532, "powerMw": 1, "beamDiameterMm": 1,
+          "beamQualityM2": 1, "polarizationType": "linear", "polarizationAngleDeg": 0}}
+    },
+    {
+      "id": "turn", "primitive": "mirror", "kitId": "fixed-1-45",
+      "xMm": 225, "yMm": 100, "inDirDeg": 0, "outDirDeg": 90, "nominalAxisHeightMm": 62.5, "clearApertureMm": 15
+    },
+    {
+      "id": "out", "primitive": "fiber_port", "kitId": "fiber-coupling-mft-rear-r3",
+      "xMm": 225, "yMm": 209.55, "inDirDeg": 90, "nominalAxisHeightMm": 62.5,
+      "optics": {"elementType": "coupler", "inserted": true, "configured": true, "clearApertureMm": 23,
+        "source": {"enabled": false, "directionAngleDeg": -90}}
+    }
+  ],
+  "connections": [{"from": "in", "to": "turn"}, {"from": "turn", "to": "out"}]
+}

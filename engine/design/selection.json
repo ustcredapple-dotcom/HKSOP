@@ -1,0 +1,785 @@
+{
+  "format": "hksop-curation-v1",
+  "parameters": {
+    "mirror": [
+      "apertureInch",
+      "actuation",
+      "kind",
+      "inDirDeg",
+      "outDirDeg"
+    ],
+    "beamsplitter": [
+      "kind",
+      "apertureInch",
+      "inDirDeg",
+      "reflectDirDeg",
+      "worldDiagonalAngleDeg"
+    ],
+    "waveplate": [
+      "apertureInch",
+      "count",
+      "actuation"
+    ],
+    "fiber_port": [
+      "kind"
+    ],
+    "modulator": [
+      "kind"
+    ],
+    "terminal": [
+      "kind"
+    ],
+    "stage": [
+      "kind"
+    ],
+    "source": [
+      "kind",
+      "wavelengthNm"
+    ],
+    "macro": [
+      "kind"
+    ],
+    "lens_filter": [
+      "kind",
+      "apertureInch"
+    ],
+    "height_shift": [
+      "mode",
+      "inputHeightMm",
+      "outputHeightMm"
+    ]
+  },
+  "defaultBoard": {
+    "pitchMm": 25,
+    "edgeOffsetMm": 12.5,
+    "holeType": "M6_through"
+  },
+  "heightLookup": [
+    "mode",
+    "inputHeightMm",
+    "outputHeightMm"
+  ],
+  "defaultTier": 3,
+  "standardGaps": {},
+  "groups": [
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 0.5,
+        "actuation": "fixed",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "fixed-05-90",
+        "fixed-05-45"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 0.5,
+        "actuation": "manual",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "adjustable-05-90",
+        "adjustable-05-45"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 0.5,
+        "actuation": "motorized",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "motor-05-90",
+        "motor-05-45"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 2,
+      "parameters": {
+        "apertureInch": 0.5,
+        "actuation": "fixed",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "thin-mirror-05-r3"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "actuation": "fixed",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "fixed-1-90",
+        "fixed-1-45"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "actuation": "fixed",
+        "kind": "dichroic"
+      },
+      "kitIds": [
+        "fixed-dichroic-1inch-0-r1",
+        "fixed-dichroic-1inch-45-r1"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "actuation": "fixed",
+        "kind": "knife_edge"
+      },
+      "kitIds": [
+        "d-mirror-dm1f-0-r1",
+        "d-mirror-dm1f-45-r1"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "actuation": "manual",
+        "kind": "knife_edge"
+      },
+      "kitIds": [
+        "d-mirror-dm1v-0-r1",
+        "d-mirror-dm1v-45-r1"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "actuation": "manual",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "adjustable-1-90",
+        "adjustable-1-45",
+        "mt-am1-h25-v7-1a-standard-r2",
+        "mt-am1-h25-dual-m4-45-r4",
+        "mt-am1t-h25-32t1-standard-r2",
+        "mt-am1t-h25-dual-m4-45-r4",
+        "mirror-hpb1-0deg",
+        "mirror-hpb1-45deg",
+        "kungshu-louc1-dr-manual-0-r1",
+        "kungshu-louc1-dr-manual-45-r1",
+        "kungshu-louc1-ll-manual-0-r1",
+        "kungshu-louc1-ll-manual-45-r1",
+        "amm-1b-0-r3",
+        "amm-1b-45-r3"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "actuation": "motorized",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "motor-1-45",
+        "motor-1-90",
+        "motor-1-90-h2-coplanar-r1",
+        "rotated-motor-1-90-h2-coplanar-r1-2034055730",
+        "motor-v7-1in-0",
+        "motor-v7-1in-45",
+        "kungshu-louc1-dr-motorized-0-r1",
+        "kungshu-louc1-dr-motorized-45-r1",
+        "kungshu-louc1-ll-motorized-0-r1",
+        "kungshu-louc1-ll-motorized-45-r1"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 2,
+        "actuation": "fixed",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "new-mirror-fixed-2inch",
+        "new-mirror-fixed-2inch-45"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 2,
+      "parameters": {
+        "apertureInch": 2,
+        "actuation": "fixed",
+        "kind": "dichroic"
+      },
+      "kitIds": [
+        "fixed-dichroic-2inch-0-r1",
+        "fixed-dichroic-2inch-45-r1"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 2,
+        "actuation": "manual",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "new-mirror-adjustable-2inch",
+        "new-mirror-adjustable-2inch-45"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 2,
+        "actuation": "motorized",
+        "kind": "mirror",
+        "transition": true
+      },
+      "kitIds": [
+        "motor-2-90-h2-coplanar-r1",
+        "rotated-motor-2-90-h2-coplanar-r1-08b83c3853"
+      ]
+    },
+    {
+      "primitive": "mirror",
+      "tier": 2,
+      "parameters": {
+        "apertureInch": 2,
+        "actuation": "motorized",
+        "kind": "mirror"
+      },
+      "kitIds": [
+        "motor-2-90-slot-split-r2",
+        "motor-2-45-slot-split-r2",
+        "motor-v7-2in-0",
+        "motor-v7-2in-45"
+      ]
+    },
+    {
+      "primitive": "beamsplitter",
+      "tier": 2,
+      "parameters": {
+        "kind": "pbs",
+        "apertureInch": 0.5
+      },
+      "kitIds": [
+        "mt-cube-pbs-0p5inch-m1-r2",
+        "mt-cube-pbs-0p5inch-vertical-r1",
+        "mt-cube-pbs-0p5inch-motorized-r1",
+        "new-pbs-05",
+        "new-pbs-adjustable-05"
+      ]
+    },
+    {
+      "primitive": "beamsplitter",
+      "tier": 1,
+      "parameters": {
+        "kind": "pbs",
+        "apertureInch": 1
+      },
+      "kitIds": [
+        "mt-cube-pbs-1inch-m1-r1"
+      ]
+    },
+    {
+      "primitive": "beamsplitter",
+      "tier": 1,
+      "parameters": {
+        "kind": "npbs",
+        "apertureInch": 1
+      },
+      "kitIds": [
+        "mt-cube-bs-1inch-m1-r1"
+      ]
+    },
+    {
+      "primitive": "beamsplitter",
+      "tier": 2,
+      "parameters": {
+        "kind": "pbs",
+        "apertureInch": 1
+      },
+      "kitIds": [
+        "mt-cube-pbs-1inch-vertical-r1",
+        "mt-cube-pbs-1inch-motorized-r1",
+        "pbs-fixed",
+        "pbs-adjustable"
+      ]
+    },
+    {
+      "primitive": "beamsplitter",
+      "tier": 2,
+      "parameters": {
+        "kind": "pbs",
+        "apertureInch": 0.7874015748031497
+      },
+      "kitIds": [
+        "pbs20-amp1r-h62p5-r1"
+      ]
+    },
+    {
+      "primitive": "beamsplitter",
+      "tier": 1,
+      "parameters": {
+        "kind": "pbs",
+        "apertureInch": 2
+      },
+      "kitIds": [
+        "mt-cube-pbs-2inch-m1-r2"
+      ]
+    },
+    {
+      "primitive": "beamsplitter",
+      "tier": 2,
+      "parameters": {
+        "kind": "pbs",
+        "apertureInch": 2
+      },
+      "kitIds": [
+        "mt-cube-pbs-2inch-vertical-r1",
+        "mt-cube-pbs-2inch-motorized-r1"
+      ]
+    },
+    {
+      "primitive": "waveplate",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "count": 2,
+        "actuation": "manual"
+      },
+      "kitIds": [
+        "waveplate-centered-dual-1-wpc2-r1"
+      ]
+    },
+    {
+      "primitive": "waveplate",
+      "tier": 2,
+      "parameters": {
+        "apertureInch": 1,
+        "count": 2,
+        "actuation": "manual"
+      },
+      "kitIds": [
+        "waveplate"
+      ]
+    },
+    {
+      "primitive": "waveplate",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 1,
+        "count": 1,
+        "actuation": "manual"
+      },
+      "kitIds": [
+        "new-waveplate-single"
+      ]
+    },
+    {
+      "primitive": "waveplate",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 2,
+        "count": 1,
+        "actuation": "manual"
+      },
+      "kitIds": [
+        "new-waveplate-single-2inch",
+        "new-waveplate-single-2inch-45"
+      ]
+    },
+    {
+      "primitive": "waveplate",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 0.5,
+        "count": 1,
+        "actuation": "manual"
+      },
+      "kitIds": [
+        "waveplate-single-05-m1"
+      ]
+    },
+    {
+      "primitive": "waveplate",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": 0.5,
+        "count": 2,
+        "actuation": "manual"
+      },
+      "kitIds": [
+        "waveplate-double-05-m1"
+      ]
+    },
+    {
+      "primitive": "waveplate",
+      "tier": 1,
+      "parameters": {
+        "apertureInch": "mixed",
+        "count": 2,
+        "actuation": "manual"
+      },
+      "kitIds": [
+        "waveplate-mixed-051-r1"
+      ]
+    },
+    {
+      "primitive": "fiber_port",
+      "tier": 1,
+      "parameters": {
+        "kind": "manual"
+      },
+      "kitIds": [
+        "fiber-coupling-mft-rear-r3"
+      ]
+    },
+    {
+      "primitive": "fiber_port",
+      "tier": 1,
+      "parameters": {
+        "kind": "motorized_z"
+      },
+      "kitIds": [
+        "fiber-coupling-mft-motor-z-r1"
+      ]
+    },
+    {
+      "primitive": "fiber_port",
+      "tier": 1,
+      "parameters": {
+        "kind": "collimator"
+      },
+      "kitIds": [
+        "pcf-fixed-base-h62p5-r1"
+      ]
+    },
+    {
+      "primitive": "fiber_port",
+      "tier": 2,
+      "parameters": {
+        "kind": "manual"
+      },
+      "kitIds": [
+        "fiber-coupling-cs30kz-xy-r1",
+        "fiber-coupling",
+        "fiber-coupling-double-waveplate-m1"
+      ]
+    },
+    {
+      "primitive": "fiber_port",
+      "tier": 2,
+      "parameters": {
+        "kind": "motorized_z"
+      },
+      "kitIds": [
+        "fiber-coupling-kz-motor-z-r1"
+      ]
+    },
+    {
+      "primitive": "modulator",
+      "tier": 1,
+      "parameters": {
+        "kind": "aom"
+      },
+      "kitIds": [
+        "new-aom"
+      ]
+    },
+    {
+      "primitive": "modulator",
+      "tier": 2,
+      "parameters": {
+        "kind": "aom"
+      },
+      "kitIds": [
+        "aa-mt80-amp1r-r1",
+        "aa-mt110-amp1r-r1",
+        "qp1-aom-amp1r-forward-r1",
+        "qp1-aom-amp2r-r1"
+      ]
+    },
+    {
+      "primitive": "modulator",
+      "tier": 1,
+      "parameters": {
+        "kind": "isolator"
+      },
+      "kitIds": [
+        "new-isolator",
+        "isolator-i532v3-enclosure-r3"
+      ]
+    },
+    {
+      "primitive": "modulator",
+      "tier": 1,
+      "parameters": {
+        "kind": "slm"
+      },
+      "kitIds": [
+        "new-slm-hamamatsu",
+        "new-slm-hamamatsu-45"
+      ]
+    },
+    {
+      "primitive": "terminal",
+      "tier": 1,
+      "parameters": {
+        "kind": "detector"
+      },
+      "kitIds": [
+        "new-pd",
+        "servo-detector-gate-r2",
+        "servo-pd-bilateral-25-r3",
+        "servo-pd-bilateral-37p5-r3",
+        "servo-pd-bilateral-50-r3"
+      ]
+    },
+    {
+      "primitive": "terminal",
+      "tier": 1,
+      "parameters": {
+        "kind": "camera"
+      },
+      "kitIds": [
+        "camera-a6504-adapter-r2",
+        "new-camera-flir",
+        "new-camera-flir-45"
+      ]
+    },
+    {
+      "primitive": "terminal",
+      "tier": 2,
+      "parameters": {
+        "kind": "camera"
+      },
+      "kitIds": [
+        "camera-c15550-adapter-r2"
+      ]
+    },
+    {
+      "primitive": "terminal",
+      "tier": 1,
+      "parameters": {
+        "kind": "iris"
+      },
+      "kitIds": [
+        "new-iris"
+      ]
+    },
+    {
+      "primitive": "terminal",
+      "tier": 1,
+      "parameters": {
+        "kind": "beam_dump"
+      },
+      "kitIds": [
+        "compact-beam-dump-bd1-r2"
+      ]
+    },
+    {
+      "primitive": "terminal",
+      "tier": 2,
+      "parameters": {
+        "kind": "beam_dump"
+      },
+      "kitIds": [
+        "lbtek-lbc1-h62p5-smallpost50-r1",
+        "new-beam-dump"
+      ]
+    },
+    {
+      "primitive": "terminal",
+      "tier": 1,
+      "parameters": {
+        "kind": "beam_dump_with_pd"
+      },
+      "kitIds": [
+        "compact-beam-dump-pd-bd1-r4"
+      ]
+    },
+    {
+      "primitive": "stage",
+      "tier": 1,
+      "parameters": {
+        "kind": "manual"
+      },
+      "kitIds": [
+        "stage-board-lbtek-ls30-6l1-r3",
+        "stage-board-lbtek-ls30-6r1-r3"
+      ]
+    },
+    {
+      "primitive": "stage",
+      "tier": 1,
+      "parameters": {
+        "kind": "piezo"
+      },
+      "kitIds": [
+        "stage-board-zolix-ls35x-lab-e"
+      ]
+    },
+    {
+      "primitive": "stage",
+      "tier": 2,
+      "parameters": {
+        "kind": "manual"
+      },
+      "kitIds": [
+        "stage-board-lbtek-ls30-6l1",
+        "stage-board-lbtek-ls30-6r1",
+        "stage-board-thorlabs-mt1m",
+        "stage-board-thorlabs-pt1m"
+      ]
+    },
+    {
+      "primitive": "source",
+      "tier": 1,
+      "parameters": {
+        "kind": "laser"
+      },
+      "kitIds": [
+        "laser-308nm",
+        "laser-399nm",
+        "laser-532nm",
+        "laser-556nm",
+        "laser-935nm",
+        "laser-ecdl-1030nm",
+        "laser-seed-1870nm"
+      ]
+    },
+    {
+      "primitive": "macro",
+      "tier": 1,
+      "parameters": {
+        "kind": "module"
+      },
+      "kitIds": [
+        "dp-module",
+        "one-to-three"
+      ]
+    },
+    {
+      "primitive": "macro",
+      "tier": 1,
+      "parameters": {
+        "kind": "cage"
+      },
+      "kitIds": [
+        "cage-90",
+        "cage-45"
+      ]
+    },
+    {
+      "primitive": "macro",
+      "tier": 1,
+      "parameters": {
+        "kind": "retro"
+      },
+      "kitIds": [
+        "mot-qwp-retro-m2-r2-0deg",
+        "mot-qwp-retro-m2-r2-45deg"
+      ]
+    },
+    {
+      "primitive": "macro",
+      "tier": 1,
+      "parameters": {
+        "kind": "objective"
+      },
+      "kitIds": [
+        "objective-post-ls30-6l1-r2",
+        "objective-motorized-backmount-ac-r1"
+      ]
+    },
+    {
+      "primitive": "macro",
+      "tier": 2,
+      "parameters": {
+        "kind": "cage"
+      },
+      "kitIds": [
+        "cage-f100-qwp780-r1"
+      ]
+    },
+    {
+      "primitive": "lens_filter",
+      "tier": 1,
+      "parameters": {
+        "kind": "fixed",
+        "apertureInch": 1
+      },
+      "kitIds": [
+        "new-lens-filter"
+      ]
+    },
+    {
+      "primitive": "lens_filter",
+      "tier": 1,
+      "parameters": {
+        "kind": "fixed",
+        "apertureInch": 2
+      },
+      "kitIds": [
+        "new-lens-filter-2inch",
+        "new-lens-filter-2inch-45"
+      ]
+    },
+    {
+      "primitive": "lens_filter",
+      "tier": 1,
+      "parameters": {
+        "kind": "xy",
+        "apertureInch": 2
+      },
+      "kitIds": [
+        "txy2-single-m6-h62p5-r1"
+      ]
+    },
+    {
+      "primitive": "height_shift",
+      "tier": 1,
+      "parameters": {
+        "mode": "straight"
+      },
+      "kitIds": [
+        "periscope-straight-h*"
+      ]
+    },
+    {
+      "primitive": "height_shift",
+      "tier": 1,
+      "parameters": {
+        "mode": "turn90"
+      },
+      "kitIds": [
+        "periscope-turn90-h*"
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import history as retained_history
+import curation
 KINDS=('components','kits','registeredBoards')
 PACKAGE_OWNERS={}
 PACKAGE_INFO=[]
@@ -201,9 +202,43 @@ def collect_unused_assets(assets):
  if root.exists():
   with ThreadPoolExecutor(max_workers=12) as pool:return sum(pool.map(clean_bucket,list(root.iterdir())))
  return 0
-def compile_catalog(snapshot='web-current'):
+def prepare_design(catalog):
+ """Keep editor sources, planning indexes and native CLI on one public catalog."""
+ from tempfile import TemporaryDirectory
+ mapping=read(ROOT/'engine/runtime-map.json')['editor']
+ names=('registered-boards','global-height','collision-engine','project-file',
+        'optical-engine','optical-renderer','moving-stages','stacked-boards',
+        'manual-source-mount','optical-assembly-engine','optical-interaction-language',
+        'fixed-board-optics','metric-migration','elevation','glass-chamber','planning-placeholder')
+ catalog,selection=curation.design_catalog(catalog,ROOT/'engine/design')
+ slim=curation.make_index(catalog,selection)
+ library=ROOT/'library'
+ outputs={'curation.json':encoded(selection),'catalog.json':encoded(catalog)}
+ slim['catalogSha256']=sha(outputs['catalog.json'])
+ slim['curationSha256']=sha(outputs['curation.json'])
+ outputs['catalog-ai-slim.json']=curation.serialize(slim)
+ for stem in names:
+  dest='static/'+stem+'.js'
+  record=mapping[dest]
+  data=internal(ROOT,record['source']).read_bytes()
+  if sha(data)!=record['sha256']:
+   raise ValueError('Editor script does not match runtime-map.json: '+dest)
+  outputs['_build/design/'+dest]=data
+ # Replace only changed files and publish the slim catalog as the final marker.
+ with TemporaryDirectory(dir=library) as name:
+  for rel in sorted(outputs,key=lambda item:item=='catalog-ai-slim.json'):
+   target=library/rel
+   if target.is_file() and target.read_bytes()==outputs[rel]:continue
+   target.parent.mkdir(parents=True,exist_ok=True)
+   tmp=Path(name)/target.name
+   tmp.write_bytes(outputs[rel])
+   tmp.replace(target)
+ return {'catalogVersion':catalog['version'],'catalogSha256':slim['catalogSha256'],
+         'candidates':len(slim['kits']),'pendingPortReviews':selection['pendingPortReviews']}
+
+def compile_catalog(snapshot='web-current',*,design_only=False):
  c=snapshot_catalog(snapshot)
- if snapshot=='web-current':retained_history.observe_catalog(ROOT,c)
+ if not design_only and snapshot=='web-current':retained_history.observe_catalog(ROOT,c)
  asset=read(ROOT/'library/snapshots'/snapshot/'assets.json')
  mapping=dict(asset['replacements'])
  # Export helpers reject child symlinks. Point asset paths directly at CAS files.
@@ -217,10 +252,11 @@ def compile_catalog(snapshot='web-current'):
   elif 'assets/'+key in asset['links']:
    mapping[old]=asset['links']['assets/'+key].removeprefix('library/assets/')
  c=transform(c,mapping);counts=validate(c)
+ if design_only:return prepare_design(c)
  if snapshot=='web-current':validate_legacy(c)
  dest=ROOT/'library/_build'/snapshot;dest.mkdir(parents=True,exist_ok=True)
  write(dest/'catalog.json',c)
- if snapshot=='web-current':write(ROOT/'library/catalog.json',c)
+ if snapshot=='web-current':prepare_design(c)
  index=[]
  for kind in KINDS:
   for row in c.get(kind,[]):index.append({'id':row['id'],'kind':kind,'name':row.get('name'),'revision':row.get('revision'),'category':row.get('category')})
@@ -486,11 +522,20 @@ def export_package(package,output):
 def main():
  p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
  q=sub.add_parser('catalog');q.add_argument('action',choices=['build','check','list']);q.add_argument('--snapshot',default='web-current')
+ q.add_argument('--design-only',action='store_true',help='Prepare native planning from package records without CAD or a server')
+ q=sub.add_parser('design',help='Native optical design and verification');q.add_argument('action',choices=['resolve','compose','verify','preview','export']);q.add_argument('input',help='JSON file or - for stdin');q.add_argument('--output','-o',help='Output file, or directory for export');q.add_argument('--node')
  q=sub.add_parser('runtime');q.add_argument('action',choices=['build']);q.add_argument('--profile',choices=['web','editor'],default='web');q.add_argument('--snapshot',default='web-current')
  q=sub.add_parser('package');q.add_argument('action',choices=['check','stage','adopt','export']);q.add_argument('path');q.add_argument('--collection',choices=['custom','standard','history'],default='custom');q.add_argument('--output');q.add_argument('--history',choices=['retain','discard'])
  q=sub.add_parser('trace');q.add_argument('scene');q.add_argument('--node');q.add_argument('--snapshot',default='web-current');q.add_argument('--profile',choices=['web','editor'],default='editor')
  q=sub.add_parser('serve');q.add_argument('--profile',choices=['web','editor'],default='editor');q.add_argument('--snapshot',default='web-current');q.add_argument('--port',type=int,default=18943)
  args=p.parse_args()
+ if args.command=='design':
+  command=[args.node or os.environ.get('HKSOP_NODE') or environment_value('node','node'),str(ROOT/'engine/design/design.cjs'),args.action,args.input]
+  if args.output:command+=['--output',args.output]
+  return subprocess.call(command,env=dict(os.environ,HKSOP_PYTHON=sys.executable))
+ if args.command=='catalog' and args.design_only:
+  if args.action!='build':p.error('--design-only is only valid with catalog build')
+  print(json.dumps(compile_catalog(args.snapshot,design_only=True),indent=2));return 0
  if args.command=='catalog':
   c=snapshot_catalog(args.snapshot)
   if args.action=='build':result={'built':str(compile_catalog(args.snapshot)),'counts':validate(c)}

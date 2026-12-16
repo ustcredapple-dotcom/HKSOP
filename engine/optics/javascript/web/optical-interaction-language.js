@@ -60,7 +60,7 @@
     const rule=matches[0],warnings=[],wavelength=wavelengthIssue(rule.wavelengthNm,ray.beam);
     if(wavelength?.blocking)return block(wavelength.code,wavelength.message);if(wavelength)warnings.push(wavelength);
     const diameter=api.gaussianAt(ray.beam).diameterMm;
-    if(Math.abs(ray.offsetMm||0)+diameter/2>o.clearApertureMm/2)warnings.push({code:'aperture_clipping',message:'有效通光口径不足；仍按近轴光束传播，不推测截光损耗或衍射。'});
+    if(Math.hypot(ray.offsetMm||0,element.mechanicalAxisOffsetMm||0)+diameter/2>o.clearApertureMm/2)warnings.push({code:'aperture_clipping',message:'有效通光口径不足；仍按近轴光束传播，不推测截光损耗或衍射。'});
     let outputs=[straight()];
     for(let index=0;index<rule.steps.length;index++){
       const step=rule.steps[index],next=[];

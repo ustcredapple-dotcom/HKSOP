@@ -2,6 +2,8 @@
 runtime/
 library/_build/
 library/catalog.json
+library/catalog-ai-slim.json
+library/curation.json
 library/entity-index.json
 library/package-index.json
 library/index.html

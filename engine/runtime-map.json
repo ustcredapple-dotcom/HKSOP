@@ -203,7 +203,7 @@
     },
     "static/optical-interaction-language.js": {
       "source": "engine/optics/javascript/web/optical-interaction-language.js",
-      "sha256": "869b1fbbc7e3b377786201aff2b985f57a87f4e202534b5e7524093e4ccd913f"
+      "sha256": "90a5d39a0098f2285a557d6b78783af20b29763e5d1855db98fd446b70e848f4"
     },
     "static/optical-renderer.css": {
       "source": "engine/rendering/javascript/web/optical-renderer.css",
@@ -477,7 +477,7 @@
     },
     "static/optical-engine.js": {
       "source": "engine/optics/javascript/editor/optical-engine.js",
-      "sha256": "2667705c10abb8fa61786c4aca83f6d1d7a15dfe5b483fdb40374318c445758f",
+      "sha256": "c59f393bc149eb9a18518f0784fa426db551b46d5c6b4e6ab283afc97cd79338",
       "currentAdaptation": "v4 passive lens support from current DoublePass delivery"
     },
     "static/optical-hole-probe.js": {
@@ -486,7 +486,7 @@
     },
     "static/optical-interaction-language.js": {
       "source": "engine/optics/javascript/web/optical-interaction-language.js",
-      "sha256": "869b1fbbc7e3b377786201aff2b985f57a87f4e202534b5e7524093e4ccd913f"
+      "sha256": "90a5d39a0098f2285a557d6b78783af20b29763e5d1855db98fd446b70e848f4"
     },
     "static/optical-renderer.css": {
       "source": "engine/rendering/javascript/web/optical-renderer.css",
@@ -494,7 +494,7 @@
     },
     "static/optical-renderer.js": {
       "source": "engine/rendering/javascript/editor/optical-renderer.js",
-      "sha256": "1af06c270c506ac58c13817ce3668d33d923461491716c9e6eb72a25d5df0125"
+      "sha256": "439b083b6e7f85c8ee8769d87c6a6eb5f8ab48b746f02ac558e94471a0d24e47"
     },
     "static/periscope-properties.js": {
       "source": "engine/layout/javascript/web/periscope-properties.js",
@@ -506,7 +506,7 @@
     },
     "static/project-file.js": {
       "source": "engine/apps/frontend/editor/project-file.js",
-      "sha256": "8876d9717f36b40012c0ee3274f24c1606b1536f00d59a8b88b1bd73ac116b36"
+      "sha256": "7852ca5a49feb18d345c1e3ec85fefa1167ffd86c779dc67b717b274a6c2e965"
     },
     "static/project.css": {
       "source": "engine/apps/frontend/web/project.css",
@@ -539,6 +539,10 @@
     "sync_library.py": {
       "source": "engine/apps/python/editor/sync_library.py",
       "sha256": "db517a40f7d33af496abf092dbd1c891708aa1a67af3d54fa6fd0a781c1d7768"
+    },
+    "static/planning-placeholder.js": {
+      "source": "engine/design/planning-placeholder.js",
+      "sha256": "d64372d70de8c3222e817eefbfa1b4c2d3e86fd6a921e4cd7d71df76e02e34a3"
     }
   }
 }

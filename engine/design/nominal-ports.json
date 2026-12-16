@@ -1,0 +1,518 @@
+{
+  "pbs-fixed": {
+    "sourceStepSha256": "ba4f6c1360a775a8fd4f7e03ae5b33555cb00b20aeba4aa3b5ef0caf44c45886",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "beamSplitterKind": "pbs"
+    }
+  },
+  "pbs-adjustable": {
+    "sourceStepSha256": "4b0440058b7909e53c601191b8f6527686edb3917f98a8b6ed40f3ac40a51cc5",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 135,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        270
+      ],
+      "beamSplitterKind": "pbs"
+    }
+  },
+  "fixed-05-90": {
+    "sourceStepSha256": "cf1f8898500d633a370d174459e1761357d4d12b22df385364b71935ad6d0274",
+    "layout": {
+      "opticalFrontNormalDeg": -90.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "fixed-05-45": {
+    "sourceStepSha256": "deca1c8eb26ec59492dea8f333c36bef1ed4f0eae82f18316a90abcc2c45a0ad",
+    "layout": {
+      "opticalFrontNormalDeg": -45.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "fixed-1-90": {
+    "sourceStepSha256": "ac2ccc4e320e317fc599ccaebb735ee438575fb9106b8e6a84c2fbf3b46f64ea",
+    "layout": {
+      "opticalFrontNormalDeg": -90.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "fixed-1-45": {
+    "sourceStepSha256": "f2add05021ab57f5842ca4bd544707a80ce916415d073a04ced25d98dadea78c",
+    "layout": {
+      "opticalFrontNormalDeg": -45.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "adjustable-05-90": {
+    "sourceStepSha256": "030c5c129fdd276770aacfe74a8a7c070d142741e135f121ebac493f26e3e78f",
+    "layout": {
+      "opticalFrontNormalDeg": -90.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "adjustable-05-45": {
+    "sourceStepSha256": "5b646b2941b0605777972856cbc7203abb1e661d839d1f7e0927fe3b8044a5d3",
+    "layout": {
+      "opticalFrontNormalDeg": -45.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "adjustable-1-90": {
+    "sourceStepSha256": "45fca4abbef11d8ca178ecb73f1616421101af7596f5aae741bc5eab632c473e",
+    "layout": {
+      "opticalFrontNormalDeg": 90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "adjustable-1-45": {
+    "sourceStepSha256": "c7cc33cd07dc850475ffc9df46789d5a5a63b6ec803579beb9dc6194aef56032",
+    "layout": {
+      "opticalFrontNormalDeg": -45,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-05-90": {
+    "sourceStepSha256": "d9096cfe01f70e7ba5fe34c6d936aafeac2278cf18a11eac8818ffeb743fe3ee",
+    "layout": {
+      "opticalFrontNormalDeg": -90.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-05-45": {
+    "sourceStepSha256": "4ca385676df76dddfa62b9f9f860dba8ae00fdb66689bceb9fb0a27080b19d12",
+    "layout": {
+      "opticalFrontNormalDeg": -45.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-1-90": {
+    "sourceStepSha256": "d012d61f5238ee3f42838420f8dfa4d8b83ca858cdc1f60f26ba576d2225d1fc",
+    "layout": {
+      "opticalFrontNormalDeg": 90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-1-45": {
+    "sourceStepSha256": "ac5685abb016b2b76b687e929d79c0b8f83f2a21e65b59720ecd92ec53629892",
+    "layout": {
+      "opticalFrontNormalDeg": -45,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "new-pbs-05": {
+    "sourceStepSha256": "bfc40669db0950834c958b900cd9b5069e9df89fa1add3af845fc7e1e56ccf0a",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 135,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "beamSplitterKind": "pbs"
+    }
+  },
+  "new-pbs-adjustable-05": {
+    "sourceStepSha256": "ac9eff966d9646ddf5cf0032bc55884906df601380158f4269755096f11bfd03",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 135,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "beamSplitterKind": "pbs"
+    }
+  },
+  "new-mirror-fixed-2inch": {
+    "sourceStepSha256": "f031ff7af1a728d69db376641fa9fe5399065deb6d8643bf70a08e5f4e81d15e",
+    "layout": {
+      "opticalFrontNormalDeg": 180,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "new-mirror-fixed-2inch-45": {
+    "sourceStepSha256": "2e7a87f18d76ed71f7c18a7e51adecfdb845bf7d6261ce1f78702c43a52d7a93",
+    "layout": {
+      "opticalFrontNormalDeg": 135,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "new-mirror-adjustable-2inch": {
+    "sourceStepSha256": "6baa0665f9ce8e5d0726438558b2b61ec893af2b097c444fa42c82dc9d65e55f",
+    "layout": {
+      "opticalFrontNormalDeg": 180,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "new-mirror-adjustable-2inch-45": {
+    "sourceStepSha256": "3eb030ba08037c78cbddbf282bb6c5f76edd63567c464585f17a5ac7fa410fcc",
+    "layout": {
+      "opticalFrontNormalDeg": 135,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-v7-1in-0": {
+    "sourceStepSha256": "3aeb390e50fa27ac2d248e7d576147b324f752a09666d9ebf54f8c4769e20744",
+    "layout": {
+      "opticalFrontNormalDeg": 90.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-v7-1in-45": {
+    "sourceStepSha256": "f77572efff9abf693023be0265b84dff828d86f68a8bae9e0cbe67dd0d7c066e",
+    "layout": {
+      "opticalFrontNormalDeg": 135.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-v7-2in-0": {
+    "sourceStepSha256": "2a2cca1bef30605a87e874a3ef341d66a52164388ab5d1578fa01e2c40daa2cc",
+    "layout": {
+      "opticalFrontNormalDeg": 90.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-v7-2in-45": {
+    "sourceStepSha256": "ddf3ddd6d5d678920f0522dccde1e95a5cf76e52beb5bbfc07f3392ca80f9f22",
+    "layout": {
+      "opticalFrontNormalDeg": 135.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-2-90-slot-split-r2": {
+    "sourceStepSha256": "3434c396e6bbb060de06aecf9497489ee638f5f0fbca0511dc8542dc7fd223eb",
+    "layout": {
+      "opticalFrontNormalDeg": 90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-2-45-slot-split-r2": {
+    "sourceStepSha256": "a4ba85a4cc5dd9391bfe7f0e3642510be13efaa42d27e9e1179ebcb95eded4f5",
+    "layout": {
+      "opticalFrontNormalDeg": 135,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "mt-cube-pbs-1inch-m1-r1": {
+    "sourceStepSha256": "02b1121cfd8d3cf765ce79163a78e0e85e7fb373917ca426901da1b71b369b2a",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 25.4,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "mt-am1-h25-v7-1a-standard-r2": {
+    "sourceStepSha256": "0ef7ba4ab99d5806e3266b69ac5ee1f769d7c8daef2d678e327df7dbef00c854",
+    "layout": {
+      "opticalFrontNormalDeg": 90.0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "motor-1-90-h2-coplanar-r1": {
+    "sourceStepSha256": "f9fbe349314447d51485d02344e61f095222909f74b478a1eb684a3594ca39a0",
+    "layout": {
+      "opticalFrontNormalDeg": 90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "mt-cube-pbs-0p5inch-m1-r2": {
+    "sourceStepSha256": "ad38a80e84da077f2fb98cc806d249667952bcf1ec5343f4d5fd8c8b37cf6684",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 12.7,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "mt-cube-pbs-2inch-m1-r2": {
+    "sourceStepSha256": "f73a32305166bb8b2095d59b22bc716a3ccad682216b0cfdfb0fa878cf9711cd",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 50.8,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "thin-mirror-05-r3": {
+    "sourceStepSha256": "f21383051e1b59b70316007d16f536ffb38597b4b3712120877848caa7134ed0",
+    "layout": {
+      "opticalFrontNormalDeg": 180,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "kungshu-louc1-dr-manual-0-r1": {
+    "sourceStepSha256": "d8cc4ebcd42b812ad61d15b17fd7587622ea862d9f280ebf77ea540914d6b3a3",
+    "layout": {
+      "opticalFrontNormalDeg": 0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "kungshu-louc1-dr-manual-45-r1": {
+    "sourceStepSha256": "acf61f26977809876fd90d7b23f1cb2cabd9d767fa78b939be314591c155cb11",
+    "layout": {
+      "opticalFrontNormalDeg": 45,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "kungshu-louc1-dr-motorized-0-r1": {
+    "sourceStepSha256": "e85739d0c7f0c453cb5338fabf0753d5d24b65e8f89e0525d63141cdc36b618e",
+    "layout": {
+      "opticalFrontNormalDeg": 0,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "kungshu-louc1-dr-motorized-45-r1": {
+    "sourceStepSha256": "4f02e1b9124dc58e8abb23648d12de85eaa7bf9ba158285689ab65db4c3d7bd4",
+    "layout": {
+      "opticalFrontNormalDeg": 45,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "mt-cube-pbs-0p5inch-vertical-r1": {
+    "sourceStepSha256": "c693a94c183568aa679590b16e5295eb6876e390bbb1899c0f89d2825f66f1bf",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 12.7,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "mt-cube-pbs-1inch-vertical-r1": {
+    "sourceStepSha256": "cb0129131a0fa87e22520da5c0422034fff088b2d4923177e760e390198737b6",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 25.4,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "mt-cube-pbs-2inch-vertical-r1": {
+    "sourceStepSha256": "f5006558c25fb837ef2c9efd71006ba4dd6d759a0e30932b57c278fc0c2b43b2",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 50.8,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "mt-cube-pbs-0p5inch-motorized-r1": {
+    "sourceStepSha256": "c430808fef6fd8af179121caf4f85ca209efded3ee3628ca85c737abdfa12b96",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 12.7,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "mt-cube-pbs-1inch-motorized-r1": {
+    "sourceStepSha256": "35894efb38eedd1ce289dd93f6bc8b3b2d985f5e54147c9a8d1b69654e57e6ae",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 25.4,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "mt-cube-pbs-2inch-motorized-r1": {
+    "sourceStepSha256": "610f6eb2967852b2c656d58f8a841035fd93aac81148ff2943802f2662be6b6b",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "idealSplitterPlanning": true,
+      "planningApertureMm": 50.8,
+      "beamSplitterKind": "pbs",
+      "opticalType": "pbs"
+    }
+  },
+  "amm-1b-0-r3": {
+    "sourceStepSha256": "146ec9668de906a6840a1710d643a89fb8234eccd84b95bd2dbe5d2969206bf8",
+    "layout": {
+      "opticalFrontNormalDeg": 90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "amm-1b-45-r3": {
+    "sourceStepSha256": "f5892d73e1190364a40a4b6585edd9afb588b76e9377530e6580afeb9f843e1e",
+    "layout": {
+      "opticalFrontNormalDeg": 45,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "mirror-hpb1-0deg": {
+    "sourceStepSha256": "6de442a0cabc55d57d1c8f9d0baa1195fd4c9b5185172f42cad472524772020f",
+    "layout": {
+      "opticalFrontNormalDeg": 90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "mirror-hpb1-45deg": {
+    "sourceStepSha256": "c93640ace4c9c807e1a1a15f8d217afc13bd21e32220ab216390ba6f65b11eeb",
+    "layout": {
+      "opticalFrontNormalDeg": 135,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "rotated-motor-1-90-h2-coplanar-r1-2034055730": {
+    "sourceStepSha256": "a058e0546a15346afe95c3d615cc17024df9181f46223f99bc4254b5ead6b445",
+    "layout": {
+      "opticalFrontNormalDeg": 135,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "rotated-motor-2-90-h2-coplanar-r1-08b83c3853": {
+    "sourceStepSha256": "501c61f64d30367f0a90221c61beb622ebcc446673755f8470087bd416ee77db",
+    "layout": {
+      "opticalFrontNormalDeg": 135,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "d-mirror-dm1v-0-r1": {
+    "sourceStepSha256": "9aa1b99844aba8b9db18b95819cc670fedc547e0c91dbc0c0f66aac6f82ee6b1",
+    "layout": {
+      "opticalFrontNormalDeg": -90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "d-mirror-dm1v-45-r1": {
+    "sourceStepSha256": "585c9d89461ada9ca8b0fc35424f2647e51c2cd3fd66c53c5400b22e636fd663",
+    "layout": {
+      "opticalFrontNormalDeg": -45,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "d-mirror-dm1f-0-r1": {
+    "sourceStepSha256": "789cc872a98c99f806515c3a7550edde3f290c471d469582a9af0265d63cec80",
+    "layout": {
+      "opticalFrontNormalDeg": -90,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "d-mirror-dm1f-45-r1": {
+    "sourceStepSha256": "d1ff9695525f94894f8fc0dbb96ee62ef6bb39bac6c6805331878f74b7f6d567",
+    "layout": {
+      "opticalFrontNormalDeg": -45,
+      "opticalBackfaceBlocking": true
+    }
+  },
+  "pbs20-amp1r-h62p5-r1": {
+    "sourceStepSha256": "cfb2775684b59d9622674865a493f629743860d8735101b7d4882a65b5ac4138",
+    "layout": {
+      "pbsDiagonalAngleLocalDeg": 45,
+      "openPortsLocalDeg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "beamSplitterKind": "pbs"
+    }
+  },
+  "fixed-dichroic-1inch-0-r1": {
+    "sourceStepSha256": "7d541143e121a63b6f17d5b7f759acef933b97d4d60a0127f8eddb3680475ee1",
+    "layout": {
+      "opticalFrontNormalDeg": -90,
+      "opticalBackfaceBlocking": false
+    }
+  },
+  "fixed-dichroic-1inch-45-r1": {
+    "sourceStepSha256": "51671615176e4260914fbc7c6dd6e83cc86b0e2bd04b9bb9b87f391acfb7f490",
+    "layout": {
+      "opticalFrontNormalDeg": -45,
+      "opticalBackfaceBlocking": false
+    }
+  },
+  "fixed-dichroic-2inch-0-r1": {
+    "sourceStepSha256": "f0056858f19928706f6b5618c8f444e90f2b334ac1da5458010fa05b9b6152e9",
+    "layout": {
+      "opticalFrontNormalDeg": 180,
+      "opticalBackfaceBlocking": false
+    }
+  },
+  "fixed-dichroic-2inch-45-r1": {
+    "sourceStepSha256": "6e3f9e038a5347143a4dc0f86205f2615c6f8b86e2005b085e658240dde15a08",
+    "layout": {
+      "opticalFrontNormalDeg": -135,
+      "opticalBackfaceBlocking": false
+    }
+  },
+  "mt-am1-h25-dual-m4-45-r4": {
+    "sourceStepSha256": "9231bed8d73badb046d8c4878c8e943045db4e83d3854693125067763eb30da6",
+    "layout": {
+      "opticalFrontNormalDeg": 135.0,
+      "opticalBackfaceBlocking": true
+    }
+  }
+}
